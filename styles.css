@@ -23,7 +23,7 @@
 
 html, body {
   height: 100%;
-  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   background: var(--bg-tertiary);
   color: var(--text-normal);
   overflow: hidden;
@@ -183,8 +183,12 @@ html, body {
 
 .category-name {
   flex: 1;
+  min-width: 0;
   font-size: 16px;
   font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .category-count {
@@ -414,7 +418,8 @@ html, body {
 .task-text {
   font-size: 16px;
   color: var(--text-normal);
-  word-break: break-word;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .task-item.completed .task-text {
@@ -723,4 +728,146 @@ html, body {
     padding: 6px;
     font-size: 12px;
   }
+}
+
+
+/* ===== 접근성 / 목록 관리 / 설정 ===== */
+.category-select {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+
+.category-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.category-action {
+  display: flex;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: all 0.1s ease;
+}
+
+.category-item:hover .category-action,
+.category-item:focus-within .category-action {
+  opacity: 1;
+}
+
+.category-action:hover {
+  color: var(--text-normal);
+  background: var(--bg-modifier-selected);
+}
+
+.category-action.delete:hover {
+  background: var(--red-500);
+  color: #fff;
+}
+
+.category-action:disabled {
+  display: none;
+}
+
+@media (hover: none) {
+  .category-action {
+    opacity: 1;
+  }
+}
+
+.task-item:focus-within .task-delete,
+.task-delete:focus-visible {
+  opacity: 1;
+}
+
+.task-checkbox:focus-visible,
+.category-select:focus-visible,
+.category-action:focus-visible,
+.server-icon:focus-visible,
+.user-settings-btn:focus-visible,
+.task-delete:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+}
+
+.user-settings-btn {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.user-settings-btn:hover {
+  color: var(--text-normal);
+  background: var(--bg-modifier-hover);
+}
+
+@media (max-width: 768px) {
+  .user-settings-btn {
+    display: flex;
+  }
+}
+
+.modal-message {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.modal-btn.secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-normal);
+  text-align: left;
+}
+
+.modal-btn.secondary:hover:not(:disabled) {
+  background: var(--bg-modifier-hover);
+}
+
+.modal-btn.danger {
+  background: var(--red-500);
+  color: #fff;
+  text-align: left;
+}
+
+.modal-actions .modal-btn.danger {
+  text-align: center;
+}
+
+.modal-btn.danger:hover {
+  filter: brightness(0.9);
+}
+
+.modal-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
